@@ -24,6 +24,30 @@
           "value": "对每个模数，这个生成函数系数数列的模余数从某一项起由一个有限的循环节确定。"
         }
       },
+      "review": {
+        "boundary_cases": "The offset permits index zero and the witnesses permit onset zero. The modulus may be one, whose residue ring has one element. A period is strictly positive and the congruence includes the onset itself.",
+        "correspondence": {
+          "conclusion": "For each positive modulus there is a nonnegative onset and a positive period. For all indices at or beyond the onset, the shifted term and the current term have the same image in the residue ring.",
+          "correspondence": "Lean quantifies over naturals for the modulus, onset, period and index, adds the appropriate strict inequalities and tail guard, and uses equality of the associated integer casts in ZMod.",
+          "definitions": "The sequence term is obtained by multiplying the ordinary coefficient of degree n by n factorial. The fixed upstream generating equation at order two ensures the rational value is integral and supports the Lean numerator representation.",
+          "hypotheses": "The modulus is a positive integer and the sequence has natural-number indices. The generating function is interpreted as a rational formal power series with logarithm argument of constant term one.",
+          "reviewer": "site-review-6o6BaJw4HCc1oMIiP7-GmjfHIDXu3wW5YXrRBROgJj4",
+          "scope": "The proposition is the affirmative eventual periodicity of the order-two sequence A383165 across all positive moduli. The separate order-three entry A383166 has its own conjecture and declaration.",
+          "source_statement": "A383165 defines the order-two exponential generating function in its title and begins the sequence at index zero. Bala's dated comment conjectures eventual periodicity upon reduction modulo a positive integer."
+        },
+        "dependencies": "The target imports Mathlib and uses formal power series and ZMod. For source correspondence the fixed upstream generating_equation at order two certifies the factorial-scaled coefficient. The separately prepared proof citation uses bala_conjecture_a383165.",
+        "domains": "The sequence values are integers, all indices are natural numbers, the formal series has rational coefficients, and each pair of integer terms is compared in ZMod for the chosen positive modulus.",
+        "evidence": {
+          "audit_sha256": "ced1365587a51b9d304f972ffcc5db1db184bfae624cc214ef262d720cca28c1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a3c8950ef65df45f28d6108791026999b6dee3febf594742d236273f86cc2757"
+        },
+        "nonvacuity": "There are positive moduli, including one and five, and the tail contains its onset and infinitely many later indices for each onset. Positivity of the shift rules out the identity shift.",
+        "preparer": "site-publication-ae990da30f1d71399b6af453edd70adad22d3211",
+        "reviewer": "site-review-6o6BaJw4HCc1oMIiP7-GmjfHIDXu3wW5YXrRBROgJj4",
+        "source_sha256": "af4299a302d633625e86b65a212a9ceafefd594a7179e66b37c8c1edb236c816",
+        "target_digest": "f4c60e4b829ca85d0d0ae2f26c8c8a7688e0f5d25602d4c47cf9869913385ae5"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "ae990da30f1d71399b6af453edd70adad22d3211",
         "sha256": "af4299a302d633625e86b65a212a9ceafefd594a7179e66b37c8c1edb236c816"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f4c60e4b829ca85d0d0ae2f26c8c8a7688e0f5d25602d4c47cf9869913385ae5"
     }
   }
