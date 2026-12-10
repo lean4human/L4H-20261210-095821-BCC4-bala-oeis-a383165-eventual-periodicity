@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ be the integer sequence with the following formal exponential generating function.\n\n$$\n\\sum_{n\\ge 0}a(n)\\frac{x^n}{n!}=\\frac{1}{2}\\left(\\log\\left(1+\\frac{\\exp(2x)-1}{2}\\right)\\right)^2.\n$$",
+      "id": "coefficient-egf",
+      "lean_fragment": "noncomputable def a383165Coeff (n : ℕ) : ℤ :=\n  ((n.factorial : ℚ) * PowerSeries.coeff n\n    (PowerSeries.C (1 / ((2 : ℕ).factorial : ℚ)) *\n      PowerSeries.logOf (1 + PowerSeries.C (1 / 2 : ℚ) *\n        (PowerSeries.rescale 2 (PowerSeries.exp ℚ) - 1)) ^ (2 : ℕ))).num",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Indices start at $n=0$. The generating function is interpreted in $\\mathbb{Q}[[x]]$.",
+      "id": "index-series-domain",
+      "lean_fragment": "noncomputable def a383165Coeff (n : ℕ) : ℤ :=\n  ((n.factorial : ℚ) * PowerSeries.coeff n\n    (PowerSeries.C (1 / ((2 : ℕ).factorial : ℚ)) *\n      PowerSeries.logOf (1 + PowerSeries.C (1 / 2 : ℚ) *\n        (PowerSeries.rescale 2 (PowerSeries.exp ℚ) - 1)) ^ (2 : ℕ))).num",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $m$ there exist integers $N\\ge 0$ and $p>0$ such that the following congruence holds for every integer $n\\ge N$.",
+      "id": "positive-modulus-tail",
+      "lean_fragment": "  ∀ m : ℕ, 0 < m →\n    ∃ N p : ℕ, 0 < p ∧ ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n+p)\\equiv a(n)\\pmod m.\n$$",
+      "id": "residue-equality",
+      "lean_fragment": "      (a383165Coeff (n + p) : ZMod m) = (a383165Coeff n : ZMod m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ae990da30f1d71399b6af453edd70adad22d3211",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target encodes the order-two formal generating function and the eventual congruence for every positive modulus. The fixed TrureTuring generating equation certifies the coefficient convention used in that encoding.",
+      "credit": "Seiichi Manyama contributed the OEIS A383165 sequence entry on 18 April 2025. Peter Bala posed its eventual periodicity conjecture on 17 February 2026. The separate TrureTuring citation records the later formal proof.",
+      "motivation": "The conjecture asks whether reduction modulo any positive integer makes the tail of the integer coefficients of this formal exponential generating function repeat with a finite period.",
+      "statement": "Let $a(n)$ be the integer sequence with the following formal exponential generating function.\n\n$$\n\\sum_{n\\ge 0}a(n)\\frac{x^n}{n!}=\\frac{1}{2}\\left(\\log\\left(1+\\frac{\\exp(2x)-1}{2}\\right)\\right)^2.\n$$\n\nProve that for every positive integer $m$ there exist integers $N\\ge 0$ and $p>0$ such that the following congruence holds for every integer $n\\ge N$.\n\n$$\na(n+p)\\equiv a(n)\\pmod m.\n$$",
+      "title": "Peter Bala’s eventual periodicity conjecture for OEIS A383165"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标用二次对数形式幂级数定义整数系数，并把每个正模数下的最终周期性写成余数相等。固定的上游生成函数等式核实了这一系数约定。",
+      "credit": "Seiichi Manyama 于 2025 年 4 月 18 日提交 OEIS A383165 数列条目，Peter Bala 于 2026 年 2 月 17 日在条目评论中提出最终周期性猜想。后续形式化证明归于所引 TrureTuring 声明。",
+      "motivation": "给定任一正整数模数，猜想问这个形式指数生成函数的整数系数在取模后是否从某一项起按有限周期重复。",
+      "statement": "整数数列 $a(n)$ 的形式指数生成函数为\n\n$$\n\\sum_{n\\ge 0}a(n)\\frac{x^n}{n!}=\\frac{1}{2}\\left(\\log\\left(1+\\frac{\\exp(2x)-1}{2}\\right)\\right)^2.\n$$\n\n证明对每个正整数 $m$，存在整数 $N\\ge 0$ 和 $p>0$，使得对每个整数 $n\\ge N$ 都有\n\n$$\na(n+p)\\equiv a(n)\\pmod m.\n$$",
+      "title": "Peter Bala 关于 OEIS A383165 的最终周期性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-095821-BCC4-bala-oeis-a383165-eventual-periodicity",
+  "review_scope": {
+    "boundary_cases": "The offset permits index zero and the witnesses permit onset zero. The modulus may be one, whose residue ring has one element. A period is strictly positive and the congruence includes the onset itself.",
+    "correspondence": {
+      "conclusion": "For each positive modulus there is a nonnegative onset and a positive period. For all indices at or beyond the onset, the shifted term and the current term have the same image in the residue ring.",
+      "correspondence": "Lean quantifies over naturals for the modulus, onset, period and index, adds the appropriate strict inequalities and tail guard, and uses equality of the associated integer casts in ZMod.",
+      "definitions": "The sequence term is obtained by multiplying the ordinary coefficient of degree n by n factorial. The fixed upstream generating equation at order two ensures the rational value is integral and supports the Lean numerator representation.",
+      "hypotheses": "The modulus is a positive integer and the sequence has natural-number indices. The generating function is interpreted as a rational formal power series with logarithm argument of constant term one.",
+      "reviewer": "site-review-6o6BaJw4HCc1oMIiP7-GmjfHIDXu3wW5YXrRBROgJj4",
+      "scope": "The proposition is the affirmative eventual periodicity of the order-two sequence A383165 across all positive moduli. The separate order-three entry A383166 has its own conjecture and declaration.",
+      "source_statement": "A383165 defines the order-two exponential generating function in its title and begins the sequence at index zero. Bala's dated comment conjectures eventual periodicity upon reduction modulo a positive integer."
+    },
+    "dependencies": "The target imports Mathlib and uses formal power series and ZMod. For source correspondence the fixed upstream generating_equation at order two certifies the factorial-scaled coefficient. The separately prepared proof citation uses bala_conjecture_a383165.",
+    "domains": "The sequence values are integers, all indices are natural numbers, the formal series has rational coefficients, and each pair of integer terms is compared in ZMod for the chosen positive modulus.",
+    "nonvacuity": "There are positive moduli, including one and five, and the tail contains its onset and infinitely many later indices for each onset. Positivity of the shift rules out the identity shift.",
+    "preparer": "site-publication-ae990da30f1d71399b6af453edd70adad22d3211",
+    "reviewer": "site-review-6o6BaJw4HCc1oMIiP7-GmjfHIDXu3wW5YXrRBROgJj4",
+    "source_sha256": "af4299a302d633625e86b65a212a9ceafefd594a7179e66b37c8c1edb236c816",
+    "target_digest": "f4c60e4b829ca85d0d0ae2f26c8c8a7688e0f5d25602d4c47cf9869913385ae5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A383165, COMMENTS, Peter Bala’s comment dated 17 February 2026, sentence beginning “Conjecture: the sequence {a(n)}”. The title and OFFSET specify the generating function and zero-based indexing.",
+    "path": "README.md",
+    "prior_credit": "Seiichi Manyama entered A383165 and Peter Bala posed the conjecture. TrureTuring proves the full conjecture in the cited fixed declaration D5.S1.Recurrence.Periodic.ScaledLogColumnPeriodicity.bala_conjecture_a383165.",
+    "revision": "ae990da30f1d71399b6af453edd70adad22d3211",
+    "sha256": "af4299a302d633625e86b65a212a9ceafefd594a7179e66b37c8c1edb236c816"
+  },
+  "source_digest": "af4299a302d633625e86b65a212a9ceafefd594a7179e66b37c8c1edb236c816",
+  "sources": {
+    "README.md": {
+      "sha256": "af4299a302d633625e86b65a212a9ceafefd594a7179e66b37c8c1edb236c816"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The integer exponential generating function coefficient at index n in OEIS A383165. -/\nnoncomputable def a383165Coeff (n : ℕ) : ℤ :=\n  ((n.factorial : ℚ) * PowerSeries.coeff n\n    (PowerSeries.C (1 / ((2 : ℕ).factorial : ℚ)) *\n      PowerSeries.logOf (1 + PowerSeries.C (1 / 2 : ℚ) *\n        (PowerSeries.rescale 2 (PowerSeries.exp ℚ) - 1)) ^ (2 : ℕ))).num\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m →\n    ∃ N p : ℕ, 0 < p ∧ ∀ n : ℕ, N ≤ n →\n      (a383165Coeff (n + p) : ZMod m) = (a383165Coeff n : ZMod m)\n",
+    "state": "preparing",
+    "target_digest": "f4c60e4b829ca85d0d0ae2f26c8c8a7688e0f5d25602d4c47cf9869913385ae5"
+  },
+  "target_id": "proposition"
+}

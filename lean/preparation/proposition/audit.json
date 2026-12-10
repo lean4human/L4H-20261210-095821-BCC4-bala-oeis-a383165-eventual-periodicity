@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The square of this zero-constant-term logarithm gives zero at the first two indices, consistent with the listed values at indices zero and one.",
+      "clause": "coefficient-egf",
+      "conclusion": "The Lean integer coefficient agrees with the coefficient prescribed by the EGF. The fixed generating_equation specialized to two certifies that numerator extraction preserves this integer.",
+      "definitions": "Rescaling exp by two gives exp(2x). The logOf argument takes the difference exp(2x) − 1, halves it and adds one. Its logarithm is squared and multiplied by one over two factorial. Multiplying the coefficient by n factorial gives the exponential coefficient.",
+      "dependencies": "The exact Lean comparison uses the upstream a definition at order two and generating_equation at the same order to identify the rational series obtained from the integer coefficients.",
+      "hypotheses": "The rational formal log is applied to a series with constant term one. The integer character of the sequence comes from the defining OEIS sequence and its coefficient formula.",
+      "nonvacuity": "The leading term of the logarithm is x, so half of its square has quadratic coefficient one half and gives a(2) equal to one, as listed by OEIS.",
+      "quantifiers": "The EGF determines the coefficient at every natural-number index n from zero, as in the single Lean definition with argument n of type Nat.",
+      "scope_and_credit": "Manyama's OEIS title fixes the order-two sequence. Bala's dated conjecture concerns this sequence, and the fixed TrureTuring generating equation provides the formal bridge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is a valid index and zero factorial is one. The logarithm argument has constant term one at this boundary, as needed by the formal construction.",
+      "clause": "index-series-domain",
+      "conclusion": "The Lean coefficient function is defined for each index of the zero-based series and returns an integer after the factorial normalization.",
+      "definitions": "The domain of coefficients in the formal power series is the rationals, represented by the exp series over ℚ and the rational scaling constants.",
+      "dependencies": "Mathlib's PowerSeries.exp, PowerSeries.rescale, PowerSeries.logOf and PowerSeries.coeff express the formal series and its indexed coefficient extraction.",
+      "hypotheses": "The first component of OEIS OFFSET is zero. The rational formal power series convention supplies the coefficient interpretation and requires no real or complex convergence condition.",
+      "nonvacuity": "Every natural index is available to the coefficient function and factorial is positive at each index, so the exponential coefficient conversion is defined everywhere.",
+      "quantifiers": "The index ranges over every natural number including zero. Interpreting the series formally identifies all of its coefficients at once.",
+      "scope_and_credit": "The offset is supplied by the Manyama entry. The rational formal-series convention explicates the entry's exponential generating function in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulus one and onset zero are admissible. The inequality is inclusive at n equal to N, and positivity of p excludes the zero shift.",
+      "clause": "positive-modulus-tail",
+      "conclusion": "Each modulus has an onset and period that work simultaneously at every index in its tail. Their dependence on the modulus follows from the nested binders.",
+      "definitions": "N is the starting index of the chosen tail and p is its positive index shift. ZMod m is the residue ring used for the chosen modulus.",
+      "dependencies": "The statement uses the previously defined integer coefficient a383165Coeff. The registered upstream theorem supplies the same witness quantifiers once its column is specialized to two.",
+      "hypotheses": "The modulus is positive, which admits every positive integer as in Bala's comment. The bound on n places the congruence within the chosen tail.",
+      "nonvacuity": "Positive moduli exist and every onset has a nonempty infinite tail. The strict positivity condition requires an actual forward period for the tail.",
+      "quantifiers": "For every positive natural modulus m, choose natural numbers N and p first, with p positive, and then quantify over every natural index n satisfying N ≤ n.",
+      "scope_and_credit": "The witness statement expands Bala's phrase eventually periodic. The example at modulus five illustrates the conjecture, whose scope is every positive modulus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to N the statement compares N plus p with N. Modulus one gives equality in the one-element residue ring.",
+      "clause": "residue-equality",
+      "conclusion": "Equality of casts in ZMod m expresses exactly that the difference of the shifted and original integer terms is divisible by the selected modulus.",
+      "definitions": "For integer terms, congruence modulo the positive m is equality of their images in ZMod m. Lean compares the term at n plus p with the term at n.",
+      "dependencies": "The comparison uses the integer coefficient function and Mathlib's integer cast into ZMod. The cited fixed theorem has precisely this equality in its conclusion.",
+      "hypotheses": "Both indices are natural because n and p are natural. The positive modulus and the inclusive tail bound are supplied by the preceding binders.",
+      "nonvacuity": "The equality applies to all indices in a nonempty tail and compares terms separated by a positive shift, so its content is tail repetition modulo m.",
+      "quantifiers": "The equality is checked at each n in the chosen tail with the same p and for the same modulus m selected outside the witnesses.",
+      "scope_and_credit": "The congruence is the affirmative assertion of Bala's comment for A383165. The fixed TrureTuring theorem proves this direction for the same sequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a3c8950ef65df45f28d6108791026999b6dee3febf594742d236273f86cc2757",
+  "repository": "lean4human/L4H-20261210-095821-BCC4-bala-oeis-a383165-eventual-periodicity",
+  "reviewer_operation": "site-review-6o6BaJw4HCc1oMIiP7-GmjfHIDXu3wW5YXrRBROgJj4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README includes the OEIS order-two generating function, integer coefficient convention, zero offset, rational formal-series interpretation, and the full eventual-periodicity assertion. The four audited clauses cover these definitions and exactly the quantifier order and congruence of Bala's dated comment. The modulo-five illustration is presented in the entry as an apparent example. A383166 states a separate conjecture for a different sequence in its own entry.",
+  "source_digest": "af4299a302d633625e86b65a212a9ceafefd594a7179e66b37c8c1edb236c816",
+  "target_id": "proposition"
+}
